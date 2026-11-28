@@ -100,7 +100,7 @@ Status vocabulary: PASS, FAIL, BLOCKED, NOT RUN.
 | Required hosted checks and coordinated source merge       | NOT RUN: pending final pushed head                                                                                  |
 | Real SAP, hosted Sandbox dispatch, live provider delivery | NOT RUN in this reporting task                                                                                      |
 
-Normal commands use Node 24.21.0/pnpm 12.6.0 and need no candidate variables:
+These recorded commands used Node 24.21.0/pnpm 12.6.0 and needed no candidate variables. Current Node 26 development setup is documented in [Contributing](../CONTRIBUTING.md):
 
 ```sh
 pnpm install --frozen-lockfile
