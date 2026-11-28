@@ -7,9 +7,10 @@ preparation, candidate environment flag or action-kit checkout is needed.
 [Reporting evidence](docs/consistent-reporting.md) retains the prior source-stage
 provenance separately.
 
-Use Node **24.21.0**, pnpm **12.6.0**, and Corepack:
+Use Node **26.13.1** and pnpm **12.6.0** for development. Install Corepack explicitly because Node 26 does not bundle it:
 
 ```sh
+npm install --global corepack@0.36.0
 corepack enable
 pnpm install --frozen-lockfile
 pnpm format
@@ -38,3 +39,5 @@ CI and the manual Sandbox workflow grant only `contents: read` and `packages: re
 Review package upgrades for authentication/refresh behavior, explicit retry policies, disclosure, event compatibility, licenses, and bundle changes. Use exact published versions, run all quality gates, and rebuild committed dist. The release-age exceptions in pnpm-workspace.yaml apply only to the explicitly reviewed client `0.0.3` and contract `0.0.6` versions; they do not exempt future versions.
 
 Read [Sandbox policy](docs/sandbox.md) before requesting live smoke approval. Routine PR CI must never create Sandbox runs. No deployment implementation, provider delivery, new shared package publication, tags, or release belongs in this change. Review [RELEASING.md](RELEASING.md).
+
+Development and bundle verification use Node 26. The Action still executes with `runs.using: node24`; keep its runtime APIs compatible with Node 24. The existing packaged-Action tests also run on Node 24 in CI without doubling the full quality matrix.
